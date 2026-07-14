@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ShieldCheck, GraduationCap, Heart, Star, ChevronDown, CheckCircle, Trophy, CheckCircle2,
   Quote, Maximize2, X, Send, Award, Calendar, Landmark, Coins,
-  TrendingUp, Sparkles, AlertCircle, Play, ChevronRight, Users,
+  TrendingUp, Sparkles, AlertCircle, Play, ChevronRight, ChevronLeft, Users,
   Percent, FileText, Check, Shield, Zap, Target, BookOpen, MapPin, Phone, Mail,
   Clock, Share2, Eye, Handshake
 } from 'lucide-react';
