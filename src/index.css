@@ -1,0 +1,869 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark-theme-override, .dark-theme-override *));
+
+/* ── Full-screen layout reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+@theme {
+  --color-primary: #2563EB;
+  --color-secondary: #06B6D4;
+  --color-accent: #F59E0B;
+  --color-gold-500: #F59E0B;
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+:root {
+  --app-background: #F8FAFC;
+  --app-card: #FFFFFF;
+  --app-text: #0F172A;
+  --app-subtext: #64748B;
+  --app-border: #E2E8F0;
+
+  --color-primary: #2563EB;
+  --color-secondary: #06B6D4;
+  --color-accent: #F59E0B;
+  --color-gold-500: #F59E0B;
+  --color-bg-base: var(--app-background);
+  --color-text-main: var(--app-text);
+  --color-text-light: var(--app-subtext);
+}
+
+.dark-theme-override {
+  --app-background: #0F172A;
+  --app-card: #1E293B;
+  --app-text: #F8FAFC;
+  --app-subtext: #94A3B8;
+  --app-border: #334155;
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+  border: 2px solid var(--app-background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: var(--app-background);
+  color: var(--app-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  background-color: var(--app-background);
+  color: var(--app-text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 100% Solid Theme Rules - Prevent readability errors */
+.dark-theme-override {
+  background-color: var(--app-background) !important;
+  color: var(--app-text) !important;
+}
+
+/* Force dark mode color standards */
+.dark-theme-override .text-slate-800,
+.dark-theme-override .text-slate-700,
+.dark-theme-override .text-slate-900,
+.dark-theme-override .text-slate-950,
+.dark-theme-override h1,
+.dark-theme-override h2,
+.dark-theme-override h3,
+.dark-theme-override h4,
+.dark-theme-override p,
+.dark-theme-override span:not(.text-primary):not(.text-secondary):not(.text-accent):not(.text-emerald-600):not(.text-red-500):not(.text-amber-600):not(.text-amber-500):not(.text-blue-600) {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+}
+
+
+
+.dark-theme-override .text-slate-655,
+.dark-theme-override .text-slate-550,
+.dark-theme-override .text-slate-600,
+.dark-theme-override .text-slate-500,
+.dark-theme-override .text-slate-400 {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+
+.dark-theme-override .border-slate-100,
+.dark-theme-override .border-slate-200,
+.dark-theme-override .border-slate-300,
+.dark-theme-override .border-slate-200\/50,
+.dark-theme-override .border-slate-200\/40,
+.dark-theme-override .border-slate-200\/60,
+.dark-theme-override .border {
+  border-color: var(--app-border) !important;
+}
+
+.dark-theme-override .bg-white,
+.dark-theme-override .bg-\[\#FAF8F5\],
+.dark-theme-override .bg-\[\#F7F4EE\],
+.dark-theme-override .bg-slate-50,
+.dark-theme-override .bg-\[\#F8FAFC\],
+.dark-theme-override .bg-\[\#F5F7F4\] {
+  background-color: var(--app-card) !important;
+}
+
+.dark-theme-override .glass-card {
+  background: var(--app-card) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Premium Clean Card Styles */
+.glass-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 4px 20px -5px rgba(37, 99, 235, 0.02), 0 0 0 1px rgba(226, 232, 240, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Glass Navbar */
+.glass-nav {
+  background: var(--app-card);
+  border-bottom: 1px solid var(--app-border);
+}
+
+/* Clean stationary background layout matching Airbnb/Stripe style */
+.mesh-gradient-bg {
+  background-color: var(--app-background);
+}
+
+/* Flip Card for Family First section */
+.flip-card {
+  background-color: transparent;
+  perspective: 1000px;
+  height: 300px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.25rem;
+}
+
+.flip-card-front {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+  color: white;
+  transform: rotateY(180deg);
+  border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+/* Infinite scrolling marquee for Trust Bar */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 25s linear infinite;
+}
+
+/* App container config — override any Vite default centering */
+#root {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-inline: none !important;
+  text-align: left !important;
+  place-items: unset !important;
+}
+
+/* Override Vite's default body centering */
+body {
+  display: block !important;
+  place-items: unset !important;
+  min-width: 0 !important;
+}
+
+/* Ticker Slider Keyframes & Layout */
+@keyframes ticker-slide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-slide var(--ticker-duration, 30s) linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.associates-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-card-wrapper {
+  flex: 0 0 auto;
+  padding-right: 1.5rem;
+  /* 24px gap between cards */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Premium Testimonial Cards Style & Animations */
+@keyframes subtle-float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.testimonial-float-0 {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+.testimonial-float-1 {
+  animation: subtle-float 6.5s ease-in-out infinite;
+}
+
+.testimonial-float-2 {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+.testimonial-float-3 {
+  animation: subtle-float 5.5s ease-in-out infinite;
+}
+
+.testimonial-float-4 {
+  animation: subtle-float 6.2s ease-in-out infinite;
+}
+
+.testimonial-float-5 {
+  animation: subtle-float 6.8s ease-in-out infinite;
+}
+
+.testimonial-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, box-shadow, border-color;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  /* slate-200 */
+}
+
+/* Glowing Blue Border and Hover Scale/Translate */
+.testimonial-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-12px) scale(1.03) !important;
+  border-color: rgba(37, 99, 235, 0.6) !important;
+  box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.18),
+    0 0 20px rgba(37, 99, 235, 0.1);
+  z-index: 10;
+}
+
+/* Shine Effect overlay */
+.testimonial-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.testimonial-card:hover::after {
+  left: 150%;
+  transition: left 0.75s ease-in-out;
+}
+
+/* ============================================================
+   PREMIUM HERO SECTION — 2026 Design
+   ============================================================ */
+
+/* ── Wave animation ── */
+@keyframes hero-wave-drift {
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateX(-3%) scaleY(1.04);
+  }
+
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+}
+
+.hero-wave-1 {
+  animation: hero-wave-drift 9s ease-in-out infinite;
+}
+
+.hero-wave-2 {
+  animation: hero-wave-drift 12s ease-in-out infinite reverse;
+}
+
+/* ── Glow orbs ── */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(72px);
+}
+
+.hero-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(30, 136, 229, 0.12) 0%, rgba(15, 76, 129, 0.05) 70%, transparent 100%);
+  animation: hero-orb-float 14s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -60px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.10) 0%, transparent 70%);
+  animation: hero-orb-float 10s ease-in-out infinite reverse;
+}
+
+.hero-orb-3 {
+  width: 260px;
+  height: 260px;
+  top: 30%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.08) 0%, transparent 70%);
+  animation: hero-orb-float 16s ease-in-out infinite 3s;
+}
+
+@keyframes hero-orb-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(18px, -22px) scale(1.04);
+  }
+
+  66% {
+    transform: translate(-14px, 12px) scale(0.97);
+  }
+}
+
+/* ── Floating particles ── */
+@keyframes hero-particle-float {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: inherit;
+  }
+
+  50% {
+    transform: translateY(-18px) scale(1.2);
+  }
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1E88E5, #60a5fa);
+  animation: hero-particle-float var(--pd, 4s) ease-in-out infinite;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(30, 136, 229, 0.4);
+}
+
+/* ── Right column card (blue gradient shell) ── */
+.hero-right-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 28px;
+  overflow: visible;
+  padding: 16px;
+  background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 35%, #93c5fd 65%, #60a5fa 100%);
+  box-shadow:
+    0 32px 80px rgba(15, 76, 129, 0.22),
+    0 8px 32px rgba(30, 136, 229, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ── Shield badge pills ── */
+.hero-shield-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 136, 229, 0.25);
+  box-shadow: 0 4px 20px rgba(15, 76, 129, 0.14), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  white-space: nowrap;
+}
+
+/* ── Trust stat pills ── */
+.hero-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 136, 229, 0.18);
+  box-shadow: 0 2px 12px rgba(15, 76, 129, 0.08);
+}
+
+/* ── CTA Buttons ── */
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1E88E5 0%, #0F4C81 100%);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(15, 76, 129, 0.30);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.hero-btn-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  transition: background-position 0.55s ease;
+  pointer-events: none;
+}
+
+.hero-btn-primary:hover .hero-btn-shine {
+  background-position: -200% 0;
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F4C81;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(30, 136, 229, 0.35);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(30, 136, 229, 0.08);
+  border-color: rgba(30, 136, 229, 0.60);
+  box-shadow: 0 8px 24px rgba(15, 76, 129, 0.14);
+}
+
+/* ============================================================
+   FINANCIAL PLANNING PAGE — separate page CSS
+   ============================================================ */
+
+/* ── Wave drift ── */
+@keyframes fp-wave-drift {
+
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateX(-2.5%) scaleY(1.04);
+  }
+}
+
+.fp-wave-path-1 {
+  animation: fp-wave-drift 9s ease-in-out infinite;
+}
+
+.fp-wave-path-2 {
+  animation: fp-wave-drift 12s ease-in-out infinite reverse;
+}
+
+/* ── Glow orbs ── */
+.fp-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+}
+
+.fp-orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -110px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(30, 136, 229, 0.13) 0%, rgba(15, 76, 129, 0.05) 70%, transparent 100%);
+  animation: fp-orb-float 14s ease-in-out infinite;
+}
+
+.fp-orb-2 {
+  width: 360px;
+  height: 360px;
+  bottom: -50px;
+  left: 8%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.10) 0%, transparent 70%);
+  animation: fp-orb-float 10s ease-in-out infinite reverse;
+}
+
+.fp-orb-3 {
+  width: 240px;
+  height: 240px;
+  top: 32%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.08) 0%, transparent 70%);
+  animation: fp-orb-float 16s ease-in-out infinite 3s;
+}
+
+@keyframes fp-orb-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(16px, -20px) scale(1.04);
+  }
+
+  66% {
+    transform: translate(-12px, 10px) scale(0.97);
+  }
+}
+
+/* ── Floating particles ── */
+@keyframes fp-particle-float {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-16px) scale(1.2);
+  }
+}
+
+.fp-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1E88E5, #60a5fa);
+  animation: fp-particle-float var(--pd, 4s) ease-in-out infinite;
+  pointer-events: none;
+  box-shadow: 0 0 5px rgba(30, 136, 229, 0.45);
+}
+
+/* ── Glassmorphism brand badge ── */
+.fp-glass-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(30, 136, 229, 0.22);
+  box-shadow: 0 2px 12px rgba(15, 76, 129, 0.08);
+}
+
+/* ── Right column card ── */
+.fp-right-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 28px;
+  overflow: visible;
+  padding: 16px;
+  background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 35%, #93c5fd 65%, #60a5fa 100%);
+  box-shadow:
+    0 30px 75px rgba(15, 76, 129, 0.22),
+    0 8px 30px rgba(30, 136, 229, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ── Shield badge pills ── */
+.fp-shield-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 136, 229, 0.22);
+  box-shadow: 0 4px 18px rgba(15, 76, 129, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+/* ── Trust stat pills ── */
+.fp-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 136, 229, 0.18);
+  box-shadow: 0 2px 10px rgba(15, 76, 129, 0.07);
+}
+
+/* ── CTA Buttons ── */
+.fp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #1E88E5 0%, #0F4C81 100%);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(15, 76, 129, 0.30);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.fp-btn-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  transition: background-position 0.55s ease;
+  pointer-events: none;
+}
+
+.fp-btn-primary:hover .fp-btn-shine {
+  background-position: -200% 0;
+}
+
+.fp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F4C81;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(30, 136, 229, 0.35);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(15, 76, 129, 0.08);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.fp-btn-secondary:hover {
+  background: rgba(30, 136, 229, 0.08);
+  border-color: rgba(30, 136, 229, 0.55);
+  box-shadow: 0 8px 22px rgba(15, 76, 129, 0.14);
+}
+
+/* ── Why cards ── */
+.fp-why-card {
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(30, 136, 229, 0.12);
+  box-shadow: 0 4px 20px rgba(15, 76, 129, 0.05);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  cursor: default;
+}
+
+.fp-why-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ── CTA banner particles ── */
+@keyframes fp-cta-float {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1.15);
+    opacity: 0.55;
+  }
+}
+
+.fp-cta-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  animation: fp-cta-float var(--d, 6s) ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── CTA buttons ── */
+.fp-cta-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F4C81;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.fp-cta-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.fp-cta-btn-whatsapp:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.8);
+}
