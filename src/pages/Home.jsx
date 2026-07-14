@@ -1893,7 +1893,10 @@ export default function Home({ onOpenModal }) {
                   {/* Question Icon Card */}
                   <div className="flex justify-center my-6">
                     <div className="p-4 rounded-full bg-white text-blue-500 shadow-sm border border-slate-200/60">
-                      {React.createElement(CHECKUP_QUESTIONS[checkupQIndex].icon, { className: "h-12 w-12 text-[#3B82F6]" })}
+                      {(() => {
+                        const Icon = CHECKUP_QUESTIONS[checkupQIndex].icon;
+                        return <Icon className="h-12 w-12 text-[#3B82F6]" />;
+                      })()}
                     </div>
                   </div>
 
