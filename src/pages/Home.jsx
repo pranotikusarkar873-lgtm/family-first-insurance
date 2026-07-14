@@ -1949,7 +1949,7 @@ export default function Home({ onOpenModal }) {
                   className="space-y-6"
                 >
                   <div className="text-center">
-                    <h2 className="text-2xl md:text-3xl font-extrabold text-[#1E3A8A] leading-tight">
+                    <h2 className="text-lg md:text-xl font-bold text-[#1E3A8A] leading-tight">
                       Before We Show Your Score...
                     </h2>
                     <p className="mt-2 text-sm text-slate-600">
