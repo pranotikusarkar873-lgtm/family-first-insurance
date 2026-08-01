@@ -227,14 +227,14 @@ export default function Services({ onOpenModal }) {
         
         {/* Header Block */}
         <div className="text-center mb-20 max-w-3xl mx-auto">
-          <span className="text-sm font-semibold tracking-widest text-primary uppercase">Expert Solutions</span>
-          <h1 className="font-serif text-4xl font-bold text-slate-800 mt-2 md:text-5xl">
-            Tailored Services For <span className="text-primary">Every Stage</span> of Life
+          <span className="text-sm font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400 uppercase">Expert Solutions</span>
+          <h1 className="font-sans text-4xl font-extrabold text-slate-900 dark:text-white mt-2 md:text-5xl">
+            Tailored Services For <span className="text-gradient-emerald">Every Stage</span> of Life
           </h1>
-          <p className="mt-4 text-sm text-slate-600">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
             Professional consultation designed to safeguard your family's future, optimize your tax payments, and compound your wealth securely.
           </p>
-          <div className="mx-auto mt-6 h-1 w-24 bg-primary rounded-full" />
+          <div className="mx-auto mt-6 h-1.5 w-24 bg-gradient-to-r from-emerald-600 to-amber-500 rounded-full" />
         </div>
 
         {/* Services Grid */}
@@ -246,36 +246,36 @@ export default function Services({ onOpenModal }) {
               <motion.div
                 key={svc.id}
                 variants={itemVariants}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 glass-card border border-slate-100 transition-all duration-300 hover:-translate-y-2 ${theme.borderHover}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 glass-card border-2 border-slate-200/80 dark:border-slate-700/60 transition-all duration-300 hover:-translate-y-2 shadow-md hover:shadow-xl ${theme.borderHover}`}
               >
                 {/* Background glow overlay */}
-                <div className="absolute -inset-px bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute -inset-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/5 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 
                 <div>
                   {/* Icon & Category Tag */}
                   <div className="flex items-center justify-between mb-6">
-                    <span className={`font-mono text-[10px] tracking-widest font-bold uppercase px-2.5 py-1 rounded-md ${theme.tagBg}`}>
+                    <span className={`font-mono text-xs font-black tracking-widest uppercase px-3 py-1 rounded-md ${theme.tagBg}`}>
                       {svc.tag}
                     </span>
                     {/* Icon container with hover rotation */}
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-500 group-hover:rotate-12 shadow-inner ${theme.iconBg}`}>
-                      <Icon className="h-6 w-6" />
+                    <div className={`flex h-13 w-13 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:rotate-12 shadow-inner ${theme.iconBg}`}>
+                      <Icon className="h-6.5 w-6.5" />
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className={`font-serif text-lg font-bold text-slate-800 mb-3 transition-colors ${theme.headingHover}`}>
+                  <h3 className={`font-sans text-xl font-extrabold text-slate-900 dark:text-white mb-3 transition-colors ${theme.headingHover}`}>
                     {svc.title}
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-normal mb-6">
                     {svc.desc}
                   </p>
 
                   {/* Bullet Benefits */}
-                  <ul className="space-y-2 mb-6 border-t border-slate-100 pt-4">
+                  <ul className="space-y-2.5 mb-6 border-t border-slate-200 dark:border-slate-700 pt-4">
                     {svc.benefits.map((benefit, i) => (
-                      <li key={i} className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
-                        <ChevronRight className={`h-3 w-3 shrink-0 text-slate-450`} />
+                      <li key={i} className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold">
+                        <ChevronRight className={`h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400`} />
                         <span>{benefit}</span>
                       </li>
                     ))}
@@ -283,18 +283,18 @@ export default function Services({ onOpenModal }) {
                 </div>
 
                 {/* Card Action Link */}
-                <div className="mt-4 flex gap-2 w-full">
+                <div className="mt-4 flex gap-2.5 w-full">
                   <button
                     type="button"
                     onClick={(e) => handleShare(e, svc, 'services')}
-                    className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-850 hover:border-primary/30 bg-transparent px-3 py-2.5 text-xs font-semibold text-slate-500 hover:text-primary transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-600 bg-transparent px-3.5 py-3 text-xs font-black text-slate-700 dark:text-slate-300 hover:text-emerald-700 transition-all cursor-pointer shadow-xs"
                     title="Share Service"
                   >
                     <Share2 className="h-4 w-4" />
                   </button>
                   <button
                     onClick={onOpenModal}
-                    className="flex-1 flex cursor-pointer items-center justify-center gap-1 rounded-lg border border-primary/25 bg-transparent py-2.5 text-xs font-semibold text-primary transition-all hover:bg-primary hover:text-white"
+                    className="flex-1 flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 py-3 text-xs font-black uppercase tracking-wider text-white transition-all shadow-md"
                   >
                     Schedule Advisory
                   </button>

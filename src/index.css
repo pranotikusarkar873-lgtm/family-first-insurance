@@ -16,25 +16,25 @@ html, body {
 }
 
 @theme {
-  --color-primary: #2563EB;
-  --color-secondary: #06B6D4;
-  --color-accent: #F59E0B;
+  --color-primary: #047857;
+  --color-secondary: #D97706;
+  --color-accent: #10B981;
   --color-gold-500: #F59E0B;
 
-  --font-sans: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   --font-serif: 'Playfair Display', serif;
 }
 
 :root {
-  --app-background: #F8FAFC;
+  --app-background: #FAF8F5;
   --app-card: #FFFFFF;
   --app-text: #0F172A;
-  --app-subtext: #64748B;
+  --app-subtext: #475569;
   --app-border: #E2E8F0;
 
-  --color-primary: #2563EB;
-  --color-secondary: #06B6D4;
-  --color-accent: #F59E0B;
+  --color-primary: #047857;
+  --color-secondary: #D97706;
+  --color-accent: #10B981;
   --color-gold-500: #F59E0B;
   --color-bg-base: var(--app-background);
   --color-text-main: var(--app-text);
@@ -74,12 +74,16 @@ html {
   background-color: var(--app-background);
   color: var(--app-text);
   transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 16px;
 }
 
 body {
   background-color: var(--app-background);
   color: var(--app-text);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -100,7 +104,7 @@ body {
 .dark-theme-override h3,
 .dark-theme-override h4,
 .dark-theme-override p,
-.dark-theme-override span:not(.text-primary):not(.text-secondary):not(.text-accent):not(.text-emerald-600):not(.text-red-500):not(.text-amber-600):not(.text-amber-500):not(.text-blue-600) {
+.dark-theme-override span:not(.text-primary):not(.text-secondary):not(.text-accent):not(.text-emerald-600):not(.text-red-500):not(.text-amber-600):not(.text-amber-500):not(.text-blue-600):not(.text-blue-700):not(.text-blue-800):not(.text-blue-900):not(.text-blue-950):not(.text-blue-100):not(.text-blue-200) {
   color: #F8FAFC !important;
   opacity: 1 !important;
 }
@@ -254,6 +258,16 @@ body {
   }
 }
 
+@keyframes ticker-slide-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .ticker-container {
   overflow: hidden;
   width: 100%;
@@ -266,11 +280,10 @@ body {
   animation: ticker-slide var(--ticker-duration, 30s) linear infinite;
 }
 
-.ticker-track:hover {
-  animation-play-state: paused;
-}
-
-.associates-track:hover {
+.ticker-track:hover,
+.associates-track:hover,
+.associates-track-row1:hover,
+.associates-track-row2:hover {
   animation-play-state: paused;
 }
 
@@ -867,3 +880,164 @@ body {
   background: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.8);
 }
+
+/* ============================================================
+   CATCHY INSURANCE & WEALTH ADVISORY ANIMATIONS & STYLES (2026)
+   ============================================================ */
+
+/* Floating badge keyframes */
+@keyframes float-badge-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+.animate-float-badge {
+  animation: float-badge-gentle 4.5s ease-in-out infinite;
+}
+
+/* Glowing pulse indicator dot */
+@keyframes pulse-glow-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.live-pulse-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #10B981;
+  border-radius: 50%;
+  animation: pulse-glow-dot 2s infinite;
+  display: inline-block;
+}
+
+/* Text Shimmer Effect */
+@keyframes text-shimmer-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(90deg, #047857 0%, #D97706 25%, #10B981 50%, #D97706 75%, #047857 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: text-shimmer-sweep 6s linear infinite;
+}
+
+.dark-theme-override .animate-text-shimmer {
+  background: linear-gradient(90deg, #34D399 0%, #FBBF24 25%, #6EE7B7 50%, #FBBF24 75%, #34D399 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Text Gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #B45309 0%, #D97706 50%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #065F46 0%, #047857 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark-theme-override .text-gradient-emerald {
+  background: linear-gradient(135deg, #6EE7B7 0%, #34D399 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 5 Pillars of Trust Special Card Animations */
+@keyframes pillar-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(4, 120, 87, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0);
+  }
+}
+
+.pillar-card-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pillar-card-hover:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #047857 !important;
+  box-shadow: 0 20px 40px -10px rgba(4, 120, 87, 0.2), 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+/* Star Rating Pulse Animation */
+@keyframes star-rating-bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.animate-star-pulse {
+  animation: star-rating-bounce 2s ease-in-out infinite;
+}
+
+/* Premium Card Elevate Hover */
+.premium-hover-card {
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid var(--app-border);
+}
+
+.premium-hover-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(30, 64, 175, 0.15), 0 0 1px 1px rgba(30, 64, 175, 0.3);
+  border-color: var(--color-primary);
+}
+
+.dark-theme-override .premium-hover-card:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(96, 165, 250, 0.4);
+}
+
+/* Increased Font Size & Typography Utilities */
+.heading-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.heading-section {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subheading-section {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--app-subtext);
+}

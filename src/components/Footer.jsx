@@ -26,29 +26,29 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand Info */}
           <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500 bg-primary text-white font-serif text-lg font-bold">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold-500 bg-primary text-white font-sans text-lg font-black shadow-md">
                 RK
               </div>
               <div>
-                <span className="block font-serif text-lg font-bold tracking-wider text-primary">
+                <span className="block font-sans text-lg font-extrabold tracking-wider text-primary dark:text-white">
                   RAHUL KULKARNI
                 </span>
-                <span className="block text-[9px] tracking-widest text-slate-500 uppercase font-semibold">
-                  Financial Advisor
+                <span className="block text-[11px] tracking-widest text-slate-500 dark:text-gold-500 uppercase font-bold flex items-center gap-1.5">
+                  <span className="live-pulse-dot"></span> Senior Financial Advisor
                 </span>
               </div>
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Empowering families and businesses to secure their financial future through trusted advisory in insurance, investments, and retirement planning.
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 font-normal">
+              Empowering families and businesses to secure their financial future through trusted advisory in term insurance, mutual funds SIP, and retirement cashflows.
             </p>
-            <div className="mt-6 flex flex-col gap-2.5">
-              <div className="flex items-center gap-3 text-xs text-slate-600">
-                <Award className="h-4.5 w-4.5 text-gold-500" />
+            <div className="mt-6 flex flex-col gap-3">
+              <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold">
+                <Award className="h-5 w-5 text-gold-500 shrink-0" />
                 <span>MDRT & Chairman's Club Member</span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-slate-600">
-                <Shield className="h-4.5 w-4.5 text-gold-500" />
+              <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold">
+                <Shield className="h-5 w-5 text-gold-500 shrink-0" />
                 <span>18+ Years of Dedicated Service</span>
               </div>
             </div>
@@ -56,33 +56,33 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-serif text-sm font-bold text-primary uppercase tracking-wider">Quick Links</h3>
-            <ul className="mt-6 space-y-3 text-xs">
+            <h3 className="font-sans text-sm font-extrabold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">Quick Navigation</h3>
+            <ul className="mt-6 space-y-3 text-xs sm:text-sm font-medium">
               <li>
-                <Link to="/" className="transition-colors hover:text-primary">Home Page</Link>
+                <Link to="/" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">Home Page</Link>
               </li>
               <li>
-                <Link to="/about" className="transition-colors hover:text-primary">About Rahul Kulkarni</Link>
+                <Link to="/about" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">About Rahul Kulkarni</Link>
               </li>
               <li>
-                <Link to="/services" className="transition-colors hover:text-primary">Wealth & Insurance Services</Link>
+                <Link to="/services" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">Wealth & Insurance Services</Link>
               </li>
               <li>
-                <Link to="/checkup" className="transition-colors hover:text-primary">Financial Health Checkup</Link>
+                <Link to="/checkup" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">Financial Health Checkup</Link>
               </li>
               <li>
-                <Link to="/blog" className="transition-colors hover:text-primary">Finance Blog & Insights</Link>
+                <Link to="/blog" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">Finance Blog & Insights</Link>
               </li>
               <li>
-                <Link to="/contact" className="transition-colors hover:text-primary">Contact Office</Link>
+                <Link to="/contact" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">Contact Office</Link>
               </li>
             </ul>
           </div>
 
           {/* Column 3: Contact Details */}
           <div>
-            <h3 className="font-serif text-sm font-bold text-primary uppercase tracking-wider">Office Details</h3>
-            <ul className="mt-6 space-y-3.5 text-xs text-slate-600">
+            <h3 className="font-sans text-sm font-extrabold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">Office Location</h3>
+            <ul className="mt-6 space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-gold-500" />
                 <span className="leading-relaxed">
@@ -90,20 +90,20 @@ export default function Footer() {
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4.5 w-4.5 text-gold-500" />
-                <a href="tel:+919876543210" className="transition-colors hover:text-primary">+91 98765 43210</a>
+                <Phone className="h-5 w-5 shrink-0 text-gold-500" />
+                <a href="tel:+919876543210" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400 font-bold text-slate-800 dark:text-white">+91 98765 43210</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-4.5 w-4.5 text-gold-500" />
-                <a href="mailto:info@rahulkulkarni.com" className="transition-colors hover:text-primary">info@rahulkulkarni.com</a>
+                <Mail className="h-5 w-5 shrink-0 text-gold-500" />
+                <a href="mailto:info@rahulkulkarni.com" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400 font-bold text-slate-800 dark:text-white">info@rahulkulkarni.com</a>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Newsletter */}
           <div>
-            <h3 className="font-serif text-sm font-bold text-primary uppercase tracking-wider font-semibold">Weekly Insights</h3>
-            <p className="mt-4 text-xs text-slate-500 leading-relaxed">
+            <h3 className="font-sans text-sm font-extrabold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">Weekly Insights</h3>
+            <p className="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               Subscribe to get tax-saving strategies, wealth tips, and investment updates direct to your inbox.
             </p>
             <form onSubmit={handleSubscribe} className="mt-6">
@@ -114,14 +114,14 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter email address"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 pr-12 text-xs text-slate-800 focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 pr-12 text-xs sm:text-sm text-slate-800 dark:text-white focus:border-emerald-700 focus:outline-none shadow-xs"
                 />
                 <button
                   type="submit"
-                  className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-md bg-primary p-2 text-white hover:bg-[#115e56] transition-colors cursor-pointer"
+                  className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-lg bg-emerald-700 p-2 text-white hover:bg-emerald-800 transition-colors cursor-pointer"
                   aria-label="Subscribe"
                 >
-                  <Send className="h-3.5 w-3.5" />
+                  <Send className="h-4 w-4 text-amber-400" />
                 </button>
               </div>
             </form>

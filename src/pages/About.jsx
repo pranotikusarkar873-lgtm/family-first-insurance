@@ -106,15 +106,15 @@ export default function About() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-card p-6 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:border-amber-500/30 hover:shadow-lg hover:shadow-amber-500/5 flex flex-col items-center text-center"
+              className="glass-card p-6 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700/60 shadow-md transition-all duration-300 hover:border-amber-500 flex flex-col items-center text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-500 mb-4 shadow-sm">
-                <TrendingUp className="h-6 w-6" />
+              <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 mb-4 shadow-inner">
+                <TrendingUp className="h-6.5 w-6.5" />
               </div>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">
+              <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold mb-2">
                 Investment Under Mgmt.
               </span>
-              <span className="block font-serif text-2xl font-bold text-slate-800">
+              <span className="block font-sans text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 <Counter value="10.78" suffix=" Cr" />
               </span>
             </motion.div>
@@ -123,15 +123,15 @@ export default function About() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-card p-6 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:border-indigo-500/30 hover:shadow-lg hover:shadow-indigo-500/5 flex flex-col items-center text-center"
+              className="glass-card p-6 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700/60 shadow-md transition-all duration-300 hover:border-indigo-500 flex flex-col items-center text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-500 mb-4 shadow-sm">
-                <Gauge className="h-6 w-6" />
+              <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 mb-4 shadow-inner">
+                <Gauge className="h-6.5 w-6.5" />
               </div>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">
+              <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold mb-2">
                 Risk Under Mgmt.
               </span>
-              <span className="block font-serif text-2xl font-bold text-slate-800">
+              <span className="block font-sans text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 <Counter value="52.08" suffix=" Cr" />
               </span>
             </motion.div>
@@ -140,15 +140,15 @@ export default function About() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-card p-6 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5 flex flex-col items-center text-center"
+              className="glass-card p-6 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700/60 shadow-md transition-all duration-300 hover:border-emerald-600 flex flex-col items-center text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500 mb-4 shadow-sm">
-                <FileText className="h-6 w-6" />
+              <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 mb-4 shadow-inner">
+                <FileText className="h-6.5 w-6.5" />
               </div>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">
+              <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold mb-2">
                 Claims Settled
               </span>
-              <span className="block font-serif text-2xl font-bold text-slate-800">
+              <span className="block font-sans text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 <Counter value="4" suffix=" Cr+" />
               </span>
             </motion.div>
@@ -157,15 +157,15 @@ export default function About() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-card p-6 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:border-sky-500/30 hover:shadow-lg hover:shadow-sky-500/5 flex flex-col items-center text-center"
+              className="glass-card p-6 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700/60 shadow-md transition-all duration-300 hover:border-sky-500 flex flex-col items-center text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-500 mb-4 shadow-sm">
-                <Users className="h-6 w-6" />
+              <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-100 dark:bg-sky-950/50 text-sky-600 mb-4 shadow-inner">
+                <Users className="h-6.5 w-6.5" />
               </div>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">
+              <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold mb-2">
                 Clientele Base
               </span>
-              <span className="block font-serif text-2xl font-bold text-slate-800">
+              <span className="block font-sans text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 <Counter value="1000" suffix="+" />
               </span>
             </motion.div>

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare, ArrowLeft } from 'lucide-react';
+import { syncLeadToCRM } from '../utils/syncLeads';
 
 export default function Contact() {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
@@ -11,12 +12,28 @@ export default function Contact() {
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log("Saving contact inquiry to CRM:", data);
-    
-    const leads = JSON.parse(localStorage.getItem('rahul_kulkarni_leads') || '[]');
-    leads.push({ ...data, id: Date.now(), date: new Date().toISOString(), type: 'Inquiry' });
-    localStorage.setItem('rahul_kulkarni_leads', JSON.stringify(leads));
+
+    const timestampId = Date.now();
+    const fullName = (data.name || data.fullName || '').trim();
+    const service = data.service || data.serviceRequired || 'Contact Inquiry';
+    const phone = data.phone || data.mobile || '';
+    const email = data.email || '';
+
+    const payload = {
+      fullName: fullName,
+      name: fullName,
+      phone: phone,
+      mobile: phone,
+      email: email,
+      serviceRequired: service,
+      service: service,
+      timestamp: timestampId,
+      type: 'Inquiry',
+      notes: `Contact Form Inquiry: ${data.message || service}`
+    };
+
+    syncLeadToCRM(payload);
 
     setIsSubmitting(false);
     setSuccess(true);
@@ -47,14 +64,14 @@ export default function Contact() {
         
         {/* Header Block */}
         <div className="text-center mb-16 max-w-3xl mx-auto">
-          <span className="text-sm font-semibold tracking-widest text-primary uppercase">Get In Touch</span>
-          <h1 className="font-serif text-4xl font-bold text-slate-800 mt-2 md:text-5xl">
-            Let's Secure Your <span className="text-primary">Future Together</span>
+          <span className="text-sm font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400 uppercase">Get In Touch</span>
+          <h1 className="font-sans text-4xl font-extrabold text-slate-900 dark:text-white mt-2 md:text-5xl">
+            Let's Secure Your <span className="text-gradient-emerald">Future Together</span>
           </h1>
-          <p className="mt-4 text-sm text-slate-600">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
             Have questions about health, life insurance, retirement, or tax-saving? Get in touch for an obligation-free consultation.
           </p>
-          <div className="mx-auto mt-6 h-1 w-24 bg-primary rounded-full" />
+          <div className="mx-auto mt-6 h-1.5 w-24 bg-gradient-to-r from-emerald-600 to-amber-500 rounded-full" />
         </div>
 
         {/* Contact Info & Form */}
@@ -62,20 +79,20 @@ export default function Contact() {
           
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-8">
-            <h2 className="font-serif text-2xl font-bold text-slate-800">Office Information</h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h2 className="font-sans text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">Office Information</h2>
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
               We look forward to meeting you at our Corporate Office in Shivajinagar, Pune. Call or email to schedule an in-person meeting.
             </p>
 
             <div className="space-y-6">
               {/* Address */}
               <div className="flex gap-5 items-start">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <MapPin className="h-6 w-6" />
+                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 shadow-inner">
+                  <MapPin className="h-6.5 w-6.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Corporate Address</h4>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Corporate Address</h4>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                     402, Signature Corporate Towers, Opp. Central Park, Shivajinagar, Pune - 411005
                   </p>
                 </div>
@@ -83,81 +100,81 @@ export default function Contact() {
 
               {/* Phone */}
               <div className="flex gap-5 items-start">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Phone className="h-6 w-6" />
+                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 shadow-inner">
+                  <Phone className="h-6.5 w-6.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Call Office</h4>
-                  <p className="mt-2 text-xs text-slate-600">
-                    <a href="tel:+919876543210" className="hover:text-primary transition-colors font-semibold">+91 98765 43210</a> (Mon-Sat, 9AM to 7PM)
+                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Call Office</h4>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium">
+                    <a href="tel:+919876543210" className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors font-extrabold text-slate-900 dark:text-white">+91 98765 43210</a> (Mon-Sat, 9AM to 7PM)
                   </p>
                 </div>
               </div>
 
               {/* Email */}
               <div className="flex gap-5 items-start">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Mail className="h-6 w-6" />
+                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 shadow-inner">
+                  <Mail className="h-6.5 w-6.5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Write To Us</h4>
-                  <p className="mt-2 text-xs text-slate-600">
-                    <a href="mailto:info@rahulkulkarni.com" className="hover:text-primary transition-colors font-semibold">info@rahulkulkarni.com</a>
+                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Write To Us</h4>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium">
+                    <a href="mailto:info@rahulkulkarni.com" className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors font-extrabold text-slate-900 dark:text-white">info@rahulkulkarni.com</a>
                   </p>
                 </div>
               </div>
             </div>
 
             {/* WhatsApp Integration Block */}
-            <div className="glass-card rounded-2xl p-6 border border-slate-100 shadow-sm bg-[#F8FAFC]/50">
-              <h3 className="font-serif text-lg font-bold text-primary mb-2">Need Immediate Answers?</h3>
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            <div className="glass-card rounded-3xl p-7 border-2 border-slate-200/80 dark:border-slate-700/60 shadow-md bg-[#F8FAFC]/50 dark:bg-slate-800/80">
+              <h3 className="font-sans text-xl font-extrabold text-emerald-800 dark:text-emerald-400 mb-2">Need Immediate Answers?</h3>
+              <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-normal mb-5">
                 Chat directly with Rahul Kulkarni on WhatsApp for instant replies to policies and claims query.
               </p>
               <a
                 href="https://wa.me/919876543210?text=Hello%20Rahul%2C%20I%20have%20a%20question%20regarding%20financial%20planning."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-semibold tracking-wider text-white uppercase hover:bg-[#20ba5a] transition-colors shadow-sm cursor-pointer"
+                className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] py-3.5 text-sm font-extrabold tracking-wider text-white uppercase transition-all shadow-md cursor-pointer"
               >
-                <MessageSquare className="h-4.5 w-4.5" />
+                <MessageSquare className="h-5 w-5" />
                 Chat on WhatsApp
               </a>
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-8 border border-slate-100 shadow-xl bg-white">
-            <h2 className="font-serif text-2xl font-bold text-slate-800 mb-6">Send A Message</h2>
+          <div className="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border-2 border-slate-200/80 dark:border-slate-700/60 shadow-xl bg-white dark:bg-slate-800">
+            <h2 className="font-sans text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Send A Message</h2>
             
             {success && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 flex items-center gap-3 rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-emerald-700"
+                className="mb-6 flex items-center gap-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 p-4 text-emerald-800 dark:text-emerald-300"
               >
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
-                <span className="text-sm font-semibold">Your inquiry has been received. We will contact you shortly!</span>
+                <span className="text-sm font-extrabold">Your inquiry has been received. We will contact you shortly!</span>
               </motion.div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">Your Name</label>
+                  <label className="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Your Name</label>
                   <input
                     type="text"
                     placeholder="Enter your name"
                     {...register('name', { required: 'Name is required' })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 transition-colors focus:border-primary focus:outline-none text-sm"
+                    className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-800 dark:text-white transition-colors focus:border-emerald-600 focus:outline-none text-sm sm:text-base font-normal shadow-xs"
                   />
-                  {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
+                  {errors.name && <p className="mt-1 text-xs text-red-500 font-bold">{errors.name.message}</p>}
                 </div>
 
                 {/* Mobile */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">Mobile Number</label>
+                  <label className="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Mobile Number</label>
                   <input
                     type="tel"
                     placeholder="Enter mobile"
@@ -165,15 +182,15 @@ export default function Contact() {
                       required: 'Mobile is required',
                       pattern: { value: /^[0-9]{10}$/, message: 'Must be a 10-digit number' }
                     })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 transition-colors focus:border-primary focus:outline-none text-sm"
+                    className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-800 dark:text-white transition-colors focus:border-emerald-600 focus:outline-none text-sm sm:text-base font-normal shadow-xs"
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>}
+                  {errors.phone && <p className="mt-1 text-xs text-red-500 font-bold">{errors.phone.message}</p>}
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">Email Address</label>
+                <label className="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Email Address</label>
                 <input
                   type="email"
                   placeholder="name@example.com"
@@ -181,21 +198,21 @@ export default function Contact() {
                     required: 'Email is required',
                     pattern: { value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i, message: 'Invalid email address' }
                   })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 transition-colors focus:border-primary focus:outline-none text-sm"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-800 dark:text-white transition-colors focus:border-emerald-600 focus:outline-none text-sm sm:text-base font-normal shadow-xs"
                 />
-                {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+                {errors.email && <p className="mt-1 text-xs text-red-500 font-bold">{errors.email.message}</p>}
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">Message / Inquiry Details</label>
+                <label className="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Message / Inquiry Details</label>
                 <textarea
                   rows={4}
                   placeholder="How can we help you secure your retirement, insurance, or taxes?"
                   {...register('message', { required: 'Please specify details' })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 transition-colors focus:border-primary focus:outline-none text-sm"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-800 dark:text-white transition-colors focus:border-emerald-600 focus:outline-none text-sm sm:text-base font-normal shadow-xs"
                 />
-                {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>}
+                {errors.message && <p className="mt-1 text-xs text-red-500 font-bold">{errors.message.message}</p>}
               </div>
 
               {/* Submit */}
@@ -203,13 +220,13 @@ export default function Contact() {
                 type="submit"
                 disabled={isSubmitting}
                 whileTap={{ scale: 0.98 }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-semibold tracking-wider text-white uppercase transition-all hover:brightness-110 disabled:opacity-50 shadow-md shadow-primary/10"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 py-4 text-sm sm:text-base font-black tracking-wider text-white uppercase transition-all disabled:opacity-50 shadow-md"
               >
                 {isSubmitting ? (
                   <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4.5 w-4.5 text-amber-400" />
                     Send Secure Inquiry
                   </>
                 )}

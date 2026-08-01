@@ -235,16 +235,16 @@ export default function Blog() {
             {/* Content */}
             <div className="lg:col-span-5 flex flex-col justify-between py-4">
               <div className="space-y-4">
-                <div className="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-primary">
-                  <span className="bg-primary/10 px-2.5 py-1 rounded">{featuredPost.category}</span>
-                  <span>{featuredPost.readTime}</span>
+                <div className="flex items-center gap-4 text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span className="bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-md">{featuredPost.category}</span>
+                  <span className="text-slate-600 dark:text-slate-300 font-bold">{featuredPost.readTime}</span>
                 </div>
 
-                <h2 className="font-serif text-2xl font-bold text-slate-800 group-hover:text-primary transition-colors md:text-3xl">
+                <h2 className="font-sans text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors md:text-3xl lg:text-4xl">
                   {featuredPost.title}
                 </h2>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                   {featuredPost.desc}
                 </p>
               </div>
@@ -309,40 +309,40 @@ export default function Blog() {
                     </div>
 
                     {/* Metadata */}
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3.5">
-                      <span className="text-primary bg-primary/10 px-2 py-0.5 rounded">{post.category}</span>
-                      <span>{post.readTime}</span>
+                    <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider mb-3.5">
+                      <span className="text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-md">{post.category}</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-bold">{post.readTime}</span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-serif text-lg font-bold text-slate-800 mb-3 group-hover:text-primary transition-colors">
+                    <h3 className="font-sans text-xl font-extrabold text-slate-900 dark:text-white mb-3 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                       {post.title}
                     </h3>
 
                     {/* Description excerpt */}
-                    <p className="text-xs text-slate-500 leading-relaxed mb-6">
+                    <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-normal mb-6">
                       {post.desc}
                     </p>
                   </div>
 
                   {/* Card bottom details */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700">
                     <div className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5 text-primary" />
-                      <span className="text-[10px] text-slate-600 font-semibold">{post.author}</span>
+                      <User className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                      <span className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-bold">{post.author}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={(e) => handleShare(e, post, 'blog')}
-                        className="flex items-center gap-1 text-[10px] font-bold text-slate-550 hover:text-primary uppercase cursor-pointer"
+                        className="flex items-center gap-1.5 text-xs font-black text-slate-700 dark:text-slate-300 hover:text-emerald-700 uppercase cursor-pointer"
                       >
-                        <Share2 className="h-3.5 w-3.5" />
+                        <Share2 className="h-4 w-4" />
                         Share
                       </button>
-                      <a href="#" className="flex items-center gap-1 text-[10px] font-bold text-primary hover:underline uppercase">
+                      <a href="#" className="flex items-center gap-1.5 text-xs font-black text-emerald-700 dark:text-emerald-400 hover:underline uppercase">
                         Read Details
-                        <ArrowRight className="h-3 w-3" />
+                        <ArrowRight className="h-4 w-4" />
                       </a>
                     </div>
                   </div>
